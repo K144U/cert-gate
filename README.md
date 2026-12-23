@@ -16,7 +16,8 @@ CERT-Gate takes any fixed risk score for C/C++ functions and sets two cutoffs on
 | `src/sqj_data.py`, `src/make_sqj_figures.py` | Extra measurements and the 15 figures of the journal version |
 | `src/check_sqj.py`, `src/flatten_sqj.py`, `src/build_sqj.sh`, `src/latex_sqj.sh` | Claim checks and build of the journal version (these need the paper source, which is not stored here) |
 | `src/check_paper.py`, `src/compare_gate_fix.py`, `src/check_embedding_paths.py` | Checks |
-| `src/build_v4_colab.py`, `src/build_v5_colab.py`, `src/v4_final_suite.py` | The earlier run (Colab), kept for the rows marked with a dagger |
+| `src/run_unixcoder.sh`, `src/residual_pairs.py` | The UniXcoder and 3-backbone models, and the test with the length trend removed |
+| `src/build_v4_colab.py`, `src/build_v5_colab.py`, `src/v4_final_suite.py` | The earlier run (Colab), kept as a record |
 | `results/v6/` | Results behind the paper |
 | `results/v4_*`, `results/v5_*` | Results of the earlier run |
 
@@ -41,6 +42,10 @@ python src/hygiene_counts.py
 # embeddings for MegaVul; CERTGATE_DOWNLOAD=1 fetches the pinned encoders the first time
 CERTGATE_DOWNLOAD=1 python src/embed.py mv codebert 512
 python src/embed.py mv vulberta 512
+# UniXcoder, both datasets
+python src/embed.py pv unixcoder 1024
+python src/embed.py mv unixcoder 1024
+bash src/run_unixcoder.sh
 
 # one scorer
 python src/fit_scorers.py fit CodeBERT_512_PlusLen
@@ -58,8 +63,8 @@ python src/check_paper.py
 
 ## Known limits
 
-- The UniXcoder and 3-backbone models come from the earlier run. That run placed the limit of the commit-level bound slightly too low, so their commit-level gate results are lower bounds.
-- The earlier run encoded MegaVul for VulBERTa with a different tokenizer than PrimeVul. Its MegaVul results for VulBERTa and for the models that contain it are wrong and are not used in the paper. They remain in `results/v5_all_results.json` as a record.
+- All scorers in `results/v6/` use the corrected gate. The files `results/v5_*` and `results/v4_*` do not: that run placed the limit of the commit-level bound slightly too low.
+- The earlier run also encoded MegaVul for VulBERTa with a different tokenizer than PrimeVul. Its MegaVul results for VulBERTa and for the models that contain it are wrong and are not used in the paper. They remain in `results/v5_all_results.json` as a record.
 - Two of the checks in `check_paper.py` fail. They compare refitted models with values printed in an earlier draft. The scores of that draft were not saved, so the refits differ slightly.
 
 ## License

@@ -70,22 +70,22 @@ def fig2():
     for i, (key, c, t) in enumerate(((ca, GREEN, "Commit-HB, average per commit"), (fc, ORANGE, "Func-CP, all vulnerabilities"), (fw, BLUE, "Commit-HB, all vulnerabilities"))):
         label(b, b.bar(x + (i - 1) * w, [SP["mv", k][key][2] for k in ks], w, color=c, label=t), size=5.8, dy=.6)
     b.axhline(2.5, color="black", ls="--", lw=.9, label="Allowed (2.5%)")
-    b.set_xticks(x, [NAME[k] + ("$^\\dagger$" if k in A.OLDM else "") for k in ks], rotation=40, ha="right"); b.set_ylim(0, 92); b.set_ylabel("Splits with escape over 5% (%)"); b.set_title("(b) Pass side, 500 splits of MegaVul"); b.legend(loc="upper left")
+    b.set_xticks(x, [NAME[k] for k in ks], rotation=40, ha="right"); b.set_ylim(0, 92); b.set_ylabel("Splits with escape over 5% (%)"); b.set_title("(b) Pass side, 500 splits of MegaVul"); b.legend(loc="upper left")
     fig.tight_layout(w_pad=1.2); save(fig, "fig2_clustering_failure_and_overshoot")
 
 
 def fig3():
     fig, (a, b) = plt.subplots(1, 2, figsize=(W, 2.85), gridspec_kw=dict(width_ratios=[1.25, 1]))
-    ks = [L, P, BP, B, C, V, X, UM, FM][::-1]; y = np.arange(len(ks)); nm = [NAME[k] + ("$^\\dagger$" if k in A.OLDM else "") for k in ks]
+    ks = [L, P, BP, B, C, V, X, UM, FM][::-1]; y = np.arange(len(ks)); nm = [NAME[k] for k in ks]
     a.plot([R[k]["length_matched_auroc"] for k in ks], y, "o", color=BLUE, ms=5, label="PrimeVul")
     a.plot([R[k]["within_project"]["within_project_lm_auroc"] for k in ks], y, "D", color=ORANGE, ms=4.5, label="Within project")
-    m = [(R[k]["megavul_le120"]["length_matched_auroc"], j) for j, k in enumerate(ks) if k not in (P, FM)]
+    m = [(R[k]["megavul_le120"]["length_matched_auroc"], j) for j, k in enumerate(ks) if k != P]
     a.plot(*zip(*m), "s", color=GREEN, ms=4.5, label="MegaVul"); a.axvline(.5, color="black", ls="--", lw=.9)
     a.set_yticks(y, nm); a.set_ylim(-.6, len(ks) + .9); a.grid(axis="x", alpha=.3); a.set_xlabel("Length-matched AUROC (0.5 is chance)"); a.set_title("(a) Signal beyond length"); a.legend(loc="upper center", ncol=3, columnspacing=.8, handletextpad=.1, frameon=True, framealpha=1, edgecolor="none", borderpad=.1)
     ks = [L, BP, B, C, V, X, UM, FM][::-1]; y = np.arange(len(ks)); v = [R[k]["paired"]["paired_win_pct"] for k in ks]
     h = b.barh(y, v, .62, color=SKY); b.axvline(50, color="black", ls="--", lw=.9); b.text(49, len(ks) - .35, "chance", ha="right", va="bottom", fontsize=6.5)
     for r, q in zip(h, v): b.text(q + .8, r.get_y() + .31, f"{q:.1f}", va="center", fontsize=6.5)
-    b.set_yticks(y, [NAME[k] + ("$^\\dagger$" if k in A.OLDM else "") for k in ks]); b.set_xlim(0, 60); b.set_ylim(-.6, len(ks) + .3); b.grid(axis="y", visible=False); b.grid(axis="x", alpha=.3)
+    b.set_yticks(y, [NAME[k] for k in ks]); b.set_xlim(0, 60); b.set_ylim(-.6, len(ks) + .3); b.grid(axis="y", visible=False); b.grid(axis="x", alpha=.3)
     b.set_xlabel("Vulnerable version ranked first (%)"); b.set_title("(b) Vulnerable against fixed version")
     fig.tight_layout(w_pad=1); save(fig, "fig3_bow_project_and_within_project")
 

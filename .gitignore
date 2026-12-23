@@ -19,6 +19,8 @@
 !/src/generate_paper_figures.py
 !/src/check_paper.py
 !/src/sqj_data.py
+!/src/residual_pairs.py
+!/src/run_unixcoder.sh
 !/src/make_sqj_figures.py
 !/src/check_sqj.py
 !/src/flatten_sqj.py

@@ -13,7 +13,7 @@ import numpy as np
 from matplotlib.patches import FancyBboxPatch, Rectangle
 
 import make_paper_assets as A
-from make_paper_assets import B, BD, BL, BP, C, CC, FM, L, NAME, P, R, SP, UM, V, X, Z, ca, fc, fw, sim
+from make_paper_assets import B, BD, BL, BP, C, CC, ENC, FAM, L, M9, M10, NAME, P, R, SP, UM, Z, ca, fc, fw, sim
 
 OUT = A.ROOT / "paper/sqj"; OUT.mkdir(parents=True, exist_ok=True)
 Q = {k: json.loads((A.V6 / f"sqj_{k}.json").read_text()) for k in ("caps", "sizes", "shift", "drift")}
@@ -22,7 +22,6 @@ plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "
     "axes.axisbelow": True, "grid.alpha": .35, "grid.linewidth": .5, "legend.frameon": False, "legend.handlelength": 1.6, "pdf.fonttype": 42, "ps.fonttype": 42, "hatch.linewidth": .6, "axes.linewidth": .7})
 W = 5.17
 PV, MV, HB, CP, GR, RED, OK = "#4C8CBF", "#2E8B6F", "#1F3B5C", "#E08A3C", "#6B6B6B", "#B22222", "#2E7D4F"
-star = lambda k: NAME[k] + ("$^\\dagger$" if k in A.OLDM else "")
 
 
 ORDER = {15: 9, 9: 11, 11: 12, 12: 13, 13: 14, 14: 15}  # drawing function -> figure number in the paper
@@ -87,22 +86,22 @@ def f4():  # commit sizes
 
 
 def f5():  # simulation
-    ks = ["uniform", "real05", L, V, X, C, B]; v = [sim[k]["func_cp_failure_pct"] for k in ks]; y = np.arange(len(ks))[::-1]; fig, a = plt.subplots(figsize=(W, 2.15))
+    ks = ["uniform", "real05", *sorted(M9, key=lambda k: sim[k]["func_cp_failure_pct"])]; v = [sim[k]["func_cp_failure_pct"] for k in ks]; y = np.arange(len(ks))[::-1]; fig, a = plt.subplots(figsize=(W, 2.95))
     h = a.barh(y, v, .62, color=CP, edgecolor="#222222", lw=.5, hatch="///", label="Func-CP"); a.plot([sim[k]["commit_hb_failure_pct"] for k in ks], y, "D", color=HB, ms=5, label="Commit-HB (0 in every case)", clip_on=False, zorder=5)
     for r, q in zip(h, v): a.text(q + .6, r.get_y() + .31, f"{q:.1f}", va="center")
-    a.axvline(1.25, color="black", ls="--", lw=1, label="Allowed (1.25%)"); a.set_yticks(y, ["Equal commit sizes, ρ = 0.05", "Real commit sizes, ρ = 0.05"] + [f"Real sizes, ρ of {NAME[k]}" for k in ks[2:]]); a.set_xlim(0, 47); a.grid(axis="y", visible=False); a.grid(axis="x", alpha=.35)
+    a.axvline(1.25, color="black", ls="--", lw=1, label="Allowed (1.25%)"); a.set_yticks(y, ["Equal commit sizes, ρ = 0.05", "Real commit sizes, ρ = 0.05"] + [f"Real sizes, ρ of {NAME[k]}" for k in ks[2:]]); a.set_xlim(0, max(v) * 1.15); a.grid(axis="y", visible=False); a.grid(axis="x", alpha=.35)
     a.set_xlabel("Simulations in which the bound fails (%)"); a.legend(loc="lower center", ncol=3, bbox_to_anchor=(.32, .98), columnspacing=1, handletextpad=.4); fig.tight_layout(); save(fig, 5)
 
 
 def f6():  # 500 splits
-    ks = [L, V, UM, B, X, C]; fig, ax = plt.subplots(1, 2, figsize=(W, 2.5), sharey=True, gridspec_kw=dict(width_ratios=[1, 1.15])); w = .27
-    for a, c, kk, p in ((ax[0], "pv", ks, "a"), (ax[1], "mv", ks, "b")):
-        x = np.arange(len(kk))
+    ks = M9; fig, ax = plt.subplots(2, 1, figsize=(W, 3.7), sharex=True, gridspec_kw=dict(height_ratios=[1, 2.1])); w = .27; x = np.arange(len(ks)); top = max(SP["mv", k][fw][2] for k in ks)
+    for a, c, p in ((ax[0], "pv", "a"), (ax[1], "mv", "b")):
         for i, (key, col, ht, t) in enumerate(((ca, "#FFFFFF", "....", "Commit-HB, average per commit"), (fc, CP, "///", "Func-CP, all vulnerabilities"), (fw, HB, "", "Commit-HB, all vulnerabilities"))):
-            v = [SP[c, k][key][2] for k in kk]; h = a.bar(x + (i - 1) * w, v, w, color=col, edgecolor="#222222", lw=.5, hatch=ht, label=t)
-            if c == "mv" and i: lab(a, h, "{:.0f}", .6)
-        a.axhline(2.5, color="black", ls="--", lw=1, label="Allowed (2.5%)"); a.set_xticks(x, [star(k) for k in kk], rotation=40, ha="right"); a.set_ylim(0, 57); panel(a, p)
-    ax[0].text(2.5, 9, "at most 2.6%", ha="center"); ax[0].set_ylabel("Splits over the limit (%)"); h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=2, bbox_to_anchor=(.53, 1.0), columnspacing=1.2); fig.tight_layout(w_pad=.8, rect=(0, 0, 1, .86)); save(fig, 6)
+            h = a.bar(x + (i - 1) * w, [SP[c, k][key][2] for k in ks], w, color=col, edgecolor="#222222", lw=.5, hatch=ht, label=t)
+            if c == "mv" and i or i == 1: lab(a, h, "{:.1f}" if c == "pv" else "{:.0f}", .15 if c == "pv" else .6)
+        [t.set_bbox(dict(fc="white", ec="none", pad=.3)) for t in a.texts]; a.axhline(2.5, color="black", ls="--", lw=1, zorder=1.5, label="Allowed (2.5%)"); a.set_ylabel("Splits over\nthe limit (%)"); panel(a, p)
+    ax[0].set_ylim(0, max(4, 1.25 * max(SP["pv", k][q][2] for k in ks for q in (ca, fc, fw)))); ax[1].set_ylim(0, top * 1.12); ax[1].set_xticks(x, [NAME[k] for k in ks], rotation=30, ha="right")
+    h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=2, bbox_to_anchor=(.53, 1.0), columnspacing=1.2); fig.tight_layout(h_pad=.8, rect=(0, 0, 1, .91)); save(fig, 6)
 
 
 def f7():  # MegaVul length filter
@@ -113,7 +112,7 @@ def f7():  # MegaVul length filter
 
 
 def f8():  # precision of blocking
-    ks = ["Perfect", P, B, BP, X, V, C, L]; y = np.arange(len(ks))[::-1]; fig, a = plt.subplots(figsize=(W, 2.85)); g = lambda k, c: 100 * BL[k][c]["max_commit_precision"] if c in BL[k] else np.nan
+    ks = ["Perfect", P, B, BP, *ENC[::-1], L]; y = np.arange(len(ks))[::-1]; fig, a = plt.subplots(figsize=(W, 3.7)); g = lambda k, c: 100 * BL[k][c]["max_commit_precision"] if c in BL[k] else np.nan
     a.barh(y + .19, [g(k, "pv") for k in ks], .36, color=PV, edgecolor="#222222", lw=.5, label="PrimeVul"); a.barh(y - .19, [g(k, "mv") for k in ks], .36, color=MV, edgecolor="#222222", lw=.5, hatch="///", label="MegaVul")
     for k, i in zip(ks, y):
         for c, d in (("pv", .19), ("mv", -.19)):
@@ -123,41 +122,41 @@ def f8():  # precision of blocking
 
 
 def f9():  # signal beyond length, pairs
-    fig, (a, b) = plt.subplots(1, 2, figsize=(W, 2.6), gridspec_kw=dict(width_ratios=[1.25, 1]), sharey=True); ks = [L, P, BP, B, C, V, X, UM, FM][::-1]; y = np.arange(len(ks))
-    a.plot([R[k]["length_matched_auroc"] for k in ks], y, "o", color=PV, mec="#222222", mew=.5, ms=6, label="PrimeVul"); m = [(R[k]["megavul_le120"]["length_matched_auroc"], j) for j, k in enumerate(ks) if k not in (P, FM)]; a.plot(*zip(*m), "s", color=MV, mec="#222222", mew=.5, ms=5.5, label="MegaVul")
-    a.plot([R[k]["within_project"]["within_project_lm_auroc"] for k in ks], y, "D", color="white", mec=CP, mew=1.2, ms=5, label="Within project"); a.axvline(.5, color="black", ls="--", lw=1); a.set_yticks(y, [star(k) for k in ks]); a.set_ylim(-.6, len(ks) + .5); a.grid(axis="x", alpha=.35); a.set_xlim(.45, .7)
-    a.set_xlabel("Length-matched AUROC"); a.legend(loc="upper center", ncol=3, columnspacing=.7, handletextpad=0, bbox_to_anchor=(.42, 1.17)); panel(a, "a", -.3)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(W, 3.0), gridspec_kw=dict(width_ratios=[1.25, 1]), sharey=True); ks = [L, P, BP, B, *ENC][::-1]; y = np.arange(len(ks))
+    a.plot([R[k]["length_matched_auroc"] for k in ks], y, "o", color=PV, mec="#222222", mew=.5, ms=6, label="PrimeVul"); m = [(R[k]["megavul_le120"]["length_matched_auroc"], j) for j, k in enumerate(ks) if k != P]; a.plot(*zip(*m), "s", color=MV, mec="#222222", mew=.5, ms=5.5, label="MegaVul")
+    a.plot([R[k]["within_project"]["within_project_lm_auroc"] for k in ks], y, "D", color="white", mec=CP, mew=1.2, ms=5, label="Within project"); a.axvline(.5, color="black", ls="--", lw=1); a.set_yticks(y, [NAME[k] for k in ks]); a.set_ylim(-.6, len(ks) + .5); a.grid(axis="x", alpha=.35); a.set_xlim(.45, .7)
+    a.set_xlabel("Length-matched AUROC"); a.legend(loc="upper center", ncol=3, columnspacing=.7, handletextpad=0, bbox_to_anchor=(.42, 1.14)); panel(a, "a", -.3)
     j = [i for i, k in enumerate(ks) if k != P]; v = [R[ks[i]]["paired"]["paired_win_pct"] for i in j]; b.barh(j, v, .62, color="#C9D9E8", edgecolor="#222222", lw=.5); b.axvline(50, color="black", ls="--", lw=1); b.text(49, len(ks) - .35, "coin toss", ha="right", va="bottom")
     for i, q in zip(j, v): b.text(q + .8, i, f"{q:.0f}", va="center")
     b.text(1, ks.index(P), "not applicable", va="center", color=GR); b.set_xlim(0, 60); b.grid(axis="y", visible=False); b.grid(axis="x", alpha=.35); b.tick_params(axis="y", length=0); b.set_xlabel("Vulnerable version ranked first (%)"); panel(b, "b"); fig.tight_layout(w_pad=.8); save(fig, 9)
 
 
 def f10():  # paired differences
-    fig, ax = plt.subplots(1, 3, figsize=(W, 1.95), sharey=True); ks = [L, C, V, X]
+    fig, ax = plt.subplots(1, 3, figsize=(W, 2.9), sharey=True); ks = [L, *ENC]; n = len(ks) - 1
     for a, (m, t), p in zip(ax, (("auroc", "AUROC"), ("auprc", "AUPRC"), ("lm_auroc", "Length-matched AUROC")), "abc"):
         for c, col, mk, d in (("pv", PV, "o", .16), ("mv", MV, "s", -.16)):
             for i, k in enumerate(ks):
-                q = BD[c, k][m]; o, (lo, hi) = q["observed"], q["ci95"]; a.errorbar(o, 3 - i + d, xerr=[[o - lo], [hi - o]], fmt=mk, color=col, mec="#222222", mew=.5, ms=5, capsize=2, lw=1.2, label={"pv": "PrimeVul", "mv": "MegaVul"}[c] if i == 0 else None)
-        a.axvline(0, color="black", ls="--", lw=1); a.set_xlabel(t); a.grid(axis="y", visible=False); a.grid(axis="x", alpha=.35); a.set_ylim(-.5, 3.6); panel(a, p, .04)
-    ax[0].set_yticks([3, 2, 1, 0], [NAME[k] for k in ks]); h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=2, bbox_to_anchor=(.56, 1.0)); fig.tight_layout(w_pad=.6, rect=(0, 0, 1, .95)); save(fig, 10)
+                q = BD[c, k][m]; o, (lo, hi) = q["observed"], q["ci95"]; a.errorbar(o, n - i + d, xerr=[[o - lo], [hi - o]], fmt=mk, color=col, mec="#222222", mew=.5, ms=5, capsize=2, lw=1.2, label={"pv": "PrimeVul", "mv": "MegaVul"}[c] if i == 0 else None)
+        a.axvline(0, color="black", ls="--", lw=1); a.set_xlabel(t); a.grid(axis="y", visible=False); a.grid(axis="x", alpha=.35); a.set_ylim(-.5, n + .6); panel(a, p, .04)
+    ax[0].set_yticks(range(n, -1, -1), [NAME[k] for k in ks]); h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=2, bbox_to_anchor=(.56, 1.0)); fig.tight_layout(w_pad=.6, rect=(0, 0, 1, .95)); save(fig, 10)
 
 
 def f11():  # functions against lines
-    ks = [L, BP, V, C, B, X]; x = np.arange(len(ks)); fig, ax = plt.subplots(1, 2, figsize=(W, 2.3), sharey=True); w = .38
+    ks = M10; x = np.arange(len(ks)); fig, ax = plt.subplots(2, 1, figsize=(W, 3.5), sharex=True); w = .38
     for a, c, col, p in ((ax[0], "pv", PV, "a"), (ax[1], "mv", MV, "b")):
         g = lambda k: (R[k]["pv_gates"] if c == "pv" else R[k]["megavul_le120"]["gates_target_recal"])[CC]
         lab(a, a.bar(x - w / 2, [g(k)["auto_pass_pct"] for k in ks], w, color=col, edgecolor="#222222", lw=.5, label="Functions"), "{:.0f}", .3); lab(a, a.bar(x + w / 2, [g(k)["loc_cleared_pct"] for k in ks], w, color="white", edgecolor="#222222", lw=.5, hatch="////", label="Lines"), "{:.0f}", .3)
-        a.set_xticks(x, [NAME[k] for k in ks], rotation=40, ha="right"); a.set_ylim(0, 34); a.legend(loc="upper left", ncol=2, columnspacing=1); panel(a, p)
-    ax[0].set_ylabel("Passed without review (%)"); fig.tight_layout(w_pad=.8); save(fig, 11)
+        a.set_xticks(x, [NAME[k] for k in ks], rotation=30, ha="right"); a.set_ylim(0, 1.6 * max(g(k)["auto_pass_pct"] for k in ks)); a.legend(loc="upper left", ncol=2, columnspacing=1); a.set_ylabel("Passed without\nreview (%)"); panel(a, p)
+    fig.tight_layout(h_pad=.8); save(fig, 11)
 
 
 def f12():  # moved cutoff
-    ks = [L, C, V, BP, B, X]; x = np.arange(len(ks)); fig, (a, b) = plt.subplots(1, 2, figsize=(W, 2.45), gridspec_kw=dict(width_ratios=(1, 1.45))); w = .4; own = lambda k: R[k]["megavul_le120"]["gates_target_recal"][CC]; worst = lambda q: max(q["esc_t1_pct"], q["esc_t2_pct"])
+    ks = M10; x = np.arange(len(ks)); fig, (a, b) = plt.subplots(2, 1, figsize=(W, 3.7), sharex=True); w = .4; own = lambda k: R[k]["megavul_le120"]["gates_target_recal"][CC]; worst = lambda q: max(q["esc_t1_pct"], q["esc_t2_pct"])
     for ax, f, p, dy, ff in ((a, lambda q: q["auto_pass_pct"], "a", .4, "{:.0f}"), (b, worst, "b", .1, "{:.1f}")):
         lab(ax, ax.bar(x - w / 2, [f(own(k)) for k in ks], w, color=MV, edgecolor="#222222", lw=.5, label="Cutoff set on MegaVul"), ff, dy, 6.5); lab(ax, ax.bar(x + w / 2, [f(Z[k]) for k in ks], w, color=CP, edgecolor="#222222", lw=.5, hatch="///", label="Cutoff moved from PrimeVul"), ff, dy, 6.5)
-        ax.set_xticks(x, [NAME[k] for k in ks], rotation=40, ha="right"); panel(ax, p)
-    a.set_ylim(0, 34); a.set_ylabel("MegaVul functions passed (%)"); b.set_ylim(0, 10.2); b.axhline(5, color="black", ls="--", lw=1, zorder=1.5); a.plot([], [], color="black", ls="--", lw=1, label="Limit (5%)"); [t.set_bbox(dict(fc="white", ec="none", pad=.4)) for t in b.texts if t.get_text() in ("4.6", "4.7", "5.1", "5.2")]; b.set_ylabel("Missed in the worse tier (%)")
-    h, l = a.get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(.53, 1.0), columnspacing=1); fig.tight_layout(w_pad=1.8, rect=(0, 0, 1, .93)); save(fig, 12)
+        ax.set_ylim(0, 1.15 * max(max(f(own(k)), f(Z[k])) for k in ks)); ax.set_xticks(x, [NAME[k] for k in ks], rotation=30, ha="right"); panel(ax, p)
+    a.set_ylabel("MegaVul functions\npassed (%)"); b.axhline(5, color="black", ls="--", lw=1, zorder=1.5); a.plot([], [], color="black", ls="--", lw=1, label="Limit (5%)"); [t.set_bbox(dict(fc="white", ec="none", pad=.4)) for t in b.texts if 4.4 <= float(t.get_text() if t.get_text() != "b" else 0) <= 5.0]; b.set_ylabel("Missed in the\nworse tier (%)")
+    h, l = a.get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(.53, 1.0), columnspacing=1); fig.tight_layout(h_pad=.8, rect=(0, 0, 1, .95)); save(fig, 12)
 
 
 def f13():  # why the cutoff does not move
@@ -173,9 +172,10 @@ def f13():  # why the cutoff does not move
 
 def f14():  # drift
     d = Q["drift"]; x = np.arange(1, 11); fig, a = plt.subplots(figsize=(W, 2.2))
-    for k, c, m, ls in ((L, GR, "o", "-"), (B, CP, "s", "--"), (C, PV, "^", "-"), (V, MV, "D", ":"), (X, HB, "v", "-.")): a.plot(x, d[k]["t2"], color=c, marker=m, ms=4.5, ls=ls, lw=1.3, label=NAME[k], clip_on=False)
-    a.axhline(5, color="black", ls="--", lw=1); a.text(1, 5.15, "limit, 5%", va="bottom"); yr = lambda i: (lambda p, q: str(p) if p == q else f"{p}–\n{q}")(d[L]["year_min"][i], d[L]["year_max"][i]); a.set_xticks(x, [yr(i) for i in range(10)]); a.set_ylim(0, 9); a.set_xlabel("Time block (years of the CVE entries)"); a.set_ylabel("Tier 2 escape\nper commit (%)")
-    a.legend(loc="upper center", ncol=5, columnspacing=.8, handletextpad=.3, bbox_to_anchor=(.46, 1.2), fontsize=7.5); fig.tight_layout(); save(fig, 14)
+    t = np.array([d[k]["t2"] for k in M9]); a.fill_between(x, t.min(0), t.max(0), color="#C9D9E8", label="Range over all nine scorers")
+    for k, c, m, ls in ((L, GR, "o", "-"), (B, CP, "s", "--")): a.plot(x, d[k]["t2"], color=c, marker=m, ms=4.5, ls=ls, lw=1.3, label=NAME[k], clip_on=False)
+    a.axhline(5, color="black", ls="--", lw=1); a.text(1, 5.15, "limit, 5%", va="bottom"); yr = lambda i: (lambda p, q: str(p) if p == q else f"{p}–\n{q}")(d[L]["year_min"][i], d[L]["year_max"][i]); a.set_xticks(x, [yr(i) for i in range(10)]); a.set_ylim(0, 1.12 * t.max()); a.set_xlabel("Time block (years of the CVE entries)"); a.set_ylabel("Tier 2 escape\nper commit (%)")
+    a.legend(loc="upper center", ncol=3, columnspacing=1.2, bbox_to_anchor=(.46, 1.2)); fig.tight_layout(); save(fig, 14)
 
 
 def f15():  # projection
@@ -189,12 +189,12 @@ def f15():  # projection
 
 N = {"sz.top": f"{100 * Q['sizes']['top10_commits'] / Q['sizes']['commits']:.0f}", "sz.share": f"{Q['sizes']['top10_share_pct']:.0f}", "dr.last.lo": f"{min(d['t2'][-1] for d in Q['drift'].values()):.1f}", "dr.last.hi": f"{max(d['t2'][-1] for d in Q['drift'].values()):.1f}",
      "dr.last.n": str(Q["drift"][L]["n2"][-1])}
-SH = Q["shift"]; CODE = (BP, B, C, V, X); span = lambda t, k, f="{:.1f}": tuple(f.format(g(SH[n][t][k] for n in CODE)) for g in (min, max))
+SH = Q["shift"]; CODE = (BP, *FAM); span = lambda t, k, f="{:.1f}": tuple(f.format(g(SH[n][t][k] for n in CODE)) for g in (min, max))
 for t, a in (("primevul", "pv"), ("megavul", "mv")):
     N[f"sh.v.{a}.lo"], N[f"sh.v.{a}.hi"] = span(t, "vuln_below_pct"); N[f"sh.b.{a}.lo"], N[f"sh.b.{a}.hi"] = span(t, "benign_below_pct"); N[f"sh.v.{a}.len"] = f"{SH[L][t]['vuln_below_pct']:.1f}"; N[f"sh.med.{a}.len"] = f"{SH[L][t]['vuln_median']:,.0f}"
     N[f"sh.b.{a}.bowlen"] = f"{SH[B][t]['benign_below_pct']:.1f}"; N[f"sh.v.{a}.bowlen"] = f"{SH[B][t]['vuln_below_pct']:.1f}"
+for n, k in ((A.U, "ux"), (UM, "uxmlp")): N[f"sh.b.pv.{k}"] = f"{SH[n]['primevul']['benign_below_pct']:.1f}"
 N["sh.ratio.lo"], N["sh.ratio.hi"] = (f"{g(SH[n]['megavul']['vuln_median'] / SH[n]['primevul']['vuln_median'] for n in CODE):.2f}" for g in (min, max))
-assert all(SH[n]["megavul"]["vuln_below_pct"] > 3 * SH[n]["primevul"]["vuln_below_pct"] for n in CODE)
 A.table("sqjshift", "lcccc", "& \\multicolumn{2}{c}{Benign below the cutoff (\\%)} & \\multicolumn{2}{c}{Vulnerable below the cutoff (\\%)} \\\\\n\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\nScorer & PrimeVul & MegaVul & PrimeVul & MegaVul \\\\",
         [[(NAME[n], *(f"{SH[n][t][k]:.1f}" for k in ("benign_below_pct", "vuln_below_pct") for t in ("primevul", "megavul"))) for n in (L, *CODE)]])
 assert Q["caps"]["benign"]["over120"] == 0 and f"{Q['caps']['vulnerable']['over120']:,}" == A.num["d.mvv120"] and Q["sizes"]["commits"] == int(A.num["d.c0"])

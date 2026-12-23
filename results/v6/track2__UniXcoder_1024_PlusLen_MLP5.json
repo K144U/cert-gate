@@ -1,0 +1,49 @@
+{
+  "n_dated": 42614,
+  "n_dated_vulnerable": 1133,
+  "n_undated_dropped": 5573,
+  "rules": {
+    "commit_hb": {
+      "mean_pass": 16.122870418172432,
+      "mean_func_esc": [
+        0.8004385964912281,
+        1.3026589342378816
+      ],
+      "mean_commit_esc": [
+        0.8276125095347062,
+        1.339978734715577
+      ],
+      "blocks_func_t1_over5": 1,
+      "blocks_commit_t1_over5": 1,
+      "blocks_commit_t2_over5": 1
+    },
+    "func_cp": {
+      "mean_pass": 19.186886938564793,
+      "mean_func_esc": [
+        1.2883771929824561,
+        1.6606485027537659
+      ],
+      "mean_commit_esc": [
+        1.3155511060259344,
+        1.7086656034024454
+      ],
+      "blocks_func_t1_over5": 1,
+      "blocks_commit_t1_over5": 1,
+      "blocks_commit_t2_over5": 2
+    },
+    "sahin_mert": {
+      "mean_pass": 43.8435725348477,
+      "mean_func_esc": [
+        6.046286048202825,
+        6.901788002407197
+      ],
+      "mean_commit_esc": [
+        5.7349681393420955,
+        6.4545330651102715
+      ],
+      "blocks_func_t1_over5": 4,
+      "blocks_commit_t1_over5": 4,
+      "blocks_commit_t2_over5": 5
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "n_splits": 500,
+  "CommitHB_autopass_mean_sd": [
+    16.17,
+    1.91
+  ],
+  "CommitHB_loc_cleared_mean_sd": [
+    3.8,
+    0.59
+  ],
+  "CommitHB_guard184_mean_sd": [
+    13.72,
+    2.09
+  ],
+  "CommitHB_commit_esc_overshoot_t1_t2_any": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "CommitHB_func_esc_overshoot_t1_t2_any": [
+    3.8,
+    12.0,
+    13.4
+  ],
+  "FuncCP_autopass_mean_sd": [
+    14.83,
+    1.68
+  ],
+  "FuncCP_func_esc_overshoot_t1_t2_any": [
+    0.8,
+    5.2,
+    5.8
+  ],
+  "SahinMert_func_esc_overshoot_t1_t2_any": [
+    17.6,
+    65.8,
+    67.6
+  ]
+}

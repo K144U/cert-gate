@@ -13,6 +13,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+NINE = ("LengthOnly", "BoW_TFIDF_PlusLen", "CodeBERT_512_PlusLen", "VulBERTa_512_PlusLen", "CB_VB_PlusLen_Lin", "UniXcoder_1024_PlusLen", "Fusion_3Backbone_Lin", "UniXcoder_1024_PlusLen_MLP5", "Fusion_3Backbone_MLP5")
 
 
 def caps():
@@ -36,7 +37,7 @@ def sizes():
 
 def shift():
     r = {}; q = np.linspace(0, 1, 401)
-    for name in ("LengthOnly", "BoW_TFIDF_Pure", "BoW_TFIDF_PlusLen", "CodeBERT_512_PlusLen", "VulBERTa_512_PlusLen", "CB_VB_PlusLen_Lin"):
+    for name in ("LengthOnly", "BoW_TFIDF_Pure", *NINE[1:]):
         import run_v6 as rv
         c = json.loads((ROOT / f"results/v6/shift__{name}.json").read_text())["cutoff"]; o = r[name] = dict(cutoff=c)
         for t, f in (("primevul", "pv_valid"), ("megavul", "mv_test"), ("primevul_test", "pv_test")):
@@ -49,7 +50,7 @@ def shift():
 def drift():
     import run_v6 as r, v5_audit_suite as v5
     out = {}
-    for name in ("LengthOnly", "BoW_TFIDF_PlusLen", "CodeBERT_512_PlusLen", "VulBERTa_512_PlusLen", "CB_VB_PlusLen_Lin"):
+    for name in NINE:
         va, te = r.T("pv_valid"), r.T("pv_test"); s = np.concatenate([r.S(name, "pv_valid"), r.S(name, "pv_test")])
         d = pd.DataFrame({k: np.concatenate([va[k], te[k]]) for k in ("y", "tier", "cid", "cve_year", "cve_num", "idx")}).assign(s=s)
         d = d[d.cve_year > 0].sort_values(["cve_year", "cve_num", "idx"]).reset_index(drop=True); x = {k: d[k].to_numpy() for k in d}; bl = np.array_split(np.arange(len(d)), 11); R = []
