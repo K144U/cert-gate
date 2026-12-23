@@ -1,0 +1,43 @@
+{
+  "grid_points": 20,
+  "pv": {
+    "n_benign_commits": 614,
+    "max_commit_precision": 1.0,
+    "precision_test_passed": true,
+    "0.005": {
+      "fpr_target": 0.005,
+      "fpr_bound_reachable": false,
+      "fpr_test_passed": false,
+      "certified": false
+    },
+    "0.02": {
+      "fpr_target": 0.02,
+      "fpr_bound_reachable": true,
+      "fpr_test_passed": true,
+      "certified": true,
+      "test_block_pct": 2.6430826519873714,
+      "test_precision": 0.8330781010719756
+    }
+  },
+  "mv": {
+    "n_benign_commits": 2174,
+    "max_commit_precision": 1.0,
+    "precision_test_passed": true,
+    "0.005": {
+      "fpr_target": 0.005,
+      "fpr_bound_reachable": true,
+      "fpr_test_passed": true,
+      "certified": true,
+      "test_block_pct": 3.9444921366810335,
+      "test_precision": 1.0
+    },
+    "0.02": {
+      "fpr_target": 0.02,
+      "fpr_bound_reachable": true,
+      "fpr_test_passed": true,
+      "certified": true,
+      "test_block_pct": 5.252537767826325,
+      "test_precision": 0.7759056444818871
+    }
+  }
+}

@@ -1,0 +1,13 @@
+numpy==2.4.6
+scipy==1.17.0
+pandas==3.0.0
+pyarrow==22.0.0
+scikit-learn==1.8.0
+joblib==1.5.3
+matplotlib==3.10.8
+torch==2.10.0
+transformers==4.57.2
+tokenizers==0.22.2
+huggingface_hub
+# only for the Clang tokenizer check of VulBERTa (src/check_embedding_paths.py)
+libclang

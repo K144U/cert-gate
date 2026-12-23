@@ -1,0 +1,102 @@
+{
+  "BoW_TFIDF_PlusLen|escape_reduction_at10": {
+    "raw": 0.21757824217578242,
+    "holm": 1.0
+  },
+  "BoW_TFIDF_PlusLen|escape_reduction_at20": {
+    "raw": 0.0033996600339966003,
+    "holm": 0.07479252074792521
+  },
+  "BoW_TFIDF_PlusLen|delta_pass_CommitHB_joint": {
+    "raw": 0.9641035896410359,
+    "holm": 1.0
+  },
+  "BoW_TFIDF_PlusLen|delta_pass_CommitHB_Guard184_joint": {
+    "raw": 0.14578542145785423,
+    "holm": 1.0
+  },
+  "BoW_TFIDF_PlusLen|delta_auroc": {
+    "raw": 0.00019998000199980003,
+    "holm": 0.004999500049995001
+  },
+  "CodeBERT_512_PlusLen|escape_reduction_at10": {
+    "raw": 0.3701629837016298,
+    "holm": 1.0
+  },
+  "CodeBERT_512_PlusLen|escape_reduction_at20": {
+    "raw": 0.15098490150984903,
+    "holm": 1.0
+  },
+  "CodeBERT_512_PlusLen|delta_pass_CommitHB_joint": {
+    "raw": 0.145985401459854,
+    "holm": 1.0
+  },
+  "CodeBERT_512_PlusLen|delta_pass_CommitHB_Guard184_joint": {
+    "raw": 0.034596540345965404,
+    "holm": 0.6573342665733427
+  },
+  "CodeBERT_512_PlusLen|delta_auroc": {
+    "raw": 0.21197880211978803,
+    "holm": 1.0
+  },
+  "VulBERTa_512_PlusLen|escape_reduction_at10": {
+    "raw": 0.06999300069993,
+    "holm": 1.0
+  },
+  "VulBERTa_512_PlusLen|escape_reduction_at20": {
+    "raw": 0.0217978202179782,
+    "holm": 0.435956404359564
+  },
+  "VulBERTa_512_PlusLen|delta_pass_CommitHB_joint": {
+    "raw": 0.7963203679632037,
+    "holm": 1.0
+  },
+  "VulBERTa_512_PlusLen|delta_pass_CommitHB_Guard184_joint": {
+    "raw": 0.054394560543945605,
+    "holm": 0.8703129687031297
+  },
+  "VulBERTa_512_PlusLen|delta_auroc": {
+    "raw": 0.0385961403859614,
+    "holm": 0.6623337666233376
+  },
+  "CB_VB_PlusLen_Lin|escape_reduction_at10": {
+    "raw": 0.08199180081991801,
+    "holm": 1.0
+  },
+  "CB_VB_PlusLen_Lin|escape_reduction_at20": {
+    "raw": 0.0367963203679632,
+    "holm": 0.6623337666233376
+  },
+  "CB_VB_PlusLen_Lin|delta_pass_CommitHB_joint": {
+    "raw": 0.1743825617438256,
+    "holm": 1.0
+  },
+  "CB_VB_PlusLen_Lin|delta_pass_CommitHB_Guard184_joint": {
+    "raw": 0.007599240075992401,
+    "holm": 0.15958404159584041
+  },
+  "CB_VB_PlusLen_Lin|delta_auroc": {
+    "raw": 0.1367863213678632,
+    "holm": 1.0
+  },
+  "UniXcoder_1024_PlusLen_MLP5|escape_reduction_at10": {
+    "raw": 0.23488,
+    "holm": 1.0
+  },
+  "UniXcoder_1024_PlusLen_MLP5|escape_reduction_at20": {
+    "raw": 0.003,
+    "holm": 0.069
+  },
+  "UniXcoder_1024_PlusLen_MLP5|delta_pass_CommitHB_joint": {
+    "raw": 1.0,
+    "holm": 1.0
+  },
+  "UniXcoder_1024_PlusLen_MLP5|delta_pass_CommitHB_Guard184_joint": {
+    "raw": 1.0,
+    "holm": 1.0
+  },
+  "UniXcoder_1024_PlusLen_MLP5|delta_auroc": {
+    "raw": 0.001,
+    "holm": 0.024
+  }
+}

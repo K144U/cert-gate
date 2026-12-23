@@ -1,0 +1,80 @@
+{
+  "auroc_refit": 0.8354418033664918,
+  "auroc_printed": 0.8354,
+  "PT_RCPS_CommitHB": {
+    "printed": [
+      14.57,
+      2.07,
+      2
+    ],
+    "old_code": [
+      14.57,
+      2.07,
+      2
+    ],
+    "new_code": [
+      17.07,
+      2.55,
+      2
+    ]
+  },
+  "PT_RCPS_CommitHB_Guard184": {
+    "printed": [
+      7.9,
+      1.98,
+      2
+    ],
+    "old_code": [
+      7.9,
+      1.98,
+      2
+    ],
+    "new_code": [
+      8.66,
+      2.2,
+      3
+    ]
+  },
+  "PT_RCPS_FuncCP": {
+    "printed": [
+      20.78,
+      3.34,
+      4
+    ],
+    "old_code": [
+      20.78,
+      3.34,
+      4
+    ],
+    "new_code": [
+      20.78,
+      3.34,
+      4
+    ]
+  },
+  "PT_RCPS_FuncCP_Guard184": {
+    "printed": [
+      9.78,
+      2.55,
+      4
+    ],
+    "old_code": [
+      9.78,
+      2.55,
+      4
+    ],
+    "new_code": [
+      9.78,
+      2.55,
+      4
+    ]
+  },
+  "tier1_bound_below_and_at_cutoff": [
+    0.048444323641705214,
+    0.05433574243668195
+  ],
+  "tier2_bound_below_and_at_cutoff": [
+    0.045648359974315295,
+    0.05045209564353187
+  ]
+}

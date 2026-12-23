@@ -1,0 +1,44 @@
+{
+  "codebert_megavul_path_vs_stored_primevul": {
+    "cosine_min": 0.9986698031425476,
+    "cosine_median": 0.9999892711639404,
+    "rel_diff_median": 0.004844222217798233,
+    "rel_diff_max": 0.052954040467739105
+  },
+  "codebert_fp32_fixed_padding_vs_stored_primevul": {
+    "cosine_min": 0.9999998211860657,
+    "cosine_median": 1.0,
+    "rel_diff_median": 7.271755748661235e-07,
+    "rel_diff_max": 4.974589046469191e-06
+  },
+  "vulberta_megavul_path_vs_stored_primevul": {
+    "cosine_min": 0.7261983752250671,
+    "cosine_median": 0.918255627155304,
+    "rel_diff_median": 0.4045964777469635,
+    "rel_diff_max": 0.7416911125183105
+  },
+  "vulberta_fp32_fixed_padding_vs_stored_primevul": {
+    "cosine_min": 0.7260289788246155,
+    "cosine_median": 0.9183253645896912,
+    "rel_diff_median": 0.4043988585472107,
+    "rel_diff_max": 0.7418230175971985
+  },
+  "vulberta_without_clang_vs_stored_primevul": {
+    "cosine_min": 0.999954104423523,
+    "cosine_median": 0.9999731183052063,
+    "rel_diff_median": 0.007340698502957821,
+    "rel_diff_max": 0.009578131139278412
+  },
+  "unixcoder_megavul_path_vs_primevul_path": {
+    "cosine_min": 0.9998819231987,
+    "cosine_median": 1.0000003576278687,
+    "rel_diff_median": 0.0,
+    "rel_diff_max": 0.01539691723883152
+  },
+  "unixcoder_bf16_vs_fp32": {
+    "cosine_min": 0.9998363852500916,
+    "cosine_median": 0.9999198913574219,
+    "rel_diff_median": 0.012828923761844635,
+    "rel_diff_max": 0.018197543919086456
+  }
+}

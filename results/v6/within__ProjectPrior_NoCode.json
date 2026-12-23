@@ -1,0 +1,41 @@
+{
+  "n_projects": 19,
+  "n_vulnerable": 369,
+  "top3": [
+    [
+      91,
+      "tensorflow"
+    ],
+    [
+      70,
+      "linux"
+    ],
+    [
+      61,
+      "vim"
+    ]
+  ],
+  "B": 2000,
+  "auroc": {
+    "observed": 0.5,
+    "ci_commits": [
+      0.5,
+      0.5
+    ],
+    "ci_projects": [
+      0.5,
+      0.5
+    ]
+  },
+  "lm_auroc": {
+    "observed": 0.5,
+    "ci_commits": [
+      0.5,
+      0.5
+    ],
+    "ci_projects": [
+      0.5,
+      0.5
+    ]
+  }
+}

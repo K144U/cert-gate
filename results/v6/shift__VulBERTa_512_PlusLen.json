@@ -1,0 +1,7 @@
+{
+  "cutoff": 0.0009849390996666569,
+  "benign_median_pv_valid": 0.007588328231558298,
+  "benign_median_mv_test": 0.004760173985034638,
+  "share_pv_valid_below": 15.122865295345173,
+  "share_mv_test_below": 20.126910516580672
+}

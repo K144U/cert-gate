@@ -1,0 +1,37 @@
+{
+  "grid_points": 20,
+  "pv": {
+    "n_benign_commits": 614,
+    "max_commit_precision": 0.5555555555555556,
+    "precision_test_passed": false,
+    "0.005": {
+      "fpr_target": 0.005,
+      "fpr_bound_reachable": false,
+      "fpr_test_passed": false,
+      "certified": false
+    },
+    "0.02": {
+      "fpr_target": 0.02,
+      "fpr_bound_reachable": true,
+      "fpr_test_passed": true,
+      "certified": false
+    }
+  },
+  "mv": {
+    "n_benign_commits": 2174,
+    "max_commit_precision": 0.38095238095238093,
+    "precision_test_passed": false,
+    "0.005": {
+      "fpr_target": 0.005,
+      "fpr_bound_reachable": true,
+      "fpr_test_passed": true,
+      "certified": false
+    },
+    "0.02": {
+      "fpr_target": 0.02,
+      "fpr_bound_reachable": true,
+      "fpr_test_passed": true,
+      "certified": false
+    }
+  }
+}

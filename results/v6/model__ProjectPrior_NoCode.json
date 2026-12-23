@@ -1,0 +1,160 @@
+{
+  "test_auroc": 0.6684070255554421,
+  "test_auprc": 0.0407890296270431,
+  "length_matched_auroc": 0.6084,
+  "within_project": {
+    "n_projects": 19,
+    "n_pos_covered": 369,
+    "within_project_auroc": 0.5,
+    "within_project_lm_auroc": 0.5
+  },
+  "spearman_len": 0.1596582472929003,
+  "pv_gates": {
+    "PT_RCPS_CommitHB": {
+      "auto_pass_pct": 11.02,
+      "loc_cleared_pct": 8.17,
+      "auto_block_pct": 0.0,
+      "defer_pct": 88.98,
+      "k_all_esc": 17,
+      "k_t1_esc": 4,
+      "k_t2_esc": 13,
+      "esc_all_pct": 3.12,
+      "esc_t1_pct": 1.56,
+      "esc_t2_pct": 4.53,
+      "commit_esc_t1_pct": 1.61,
+      "commit_esc_t2_pct": 4.63,
+      "q1_esc_pct": 14.29,
+      "fpr_block_pct": 0.0,
+      "block_prec_pct": null,
+      "lam_pass": 0.008412657383843314,
+      "n_t1_commits_cal": 258,
+      "n_t2_commits_cal": 308
+    },
+    "PT_RCPS_CommitHB_Guard184": {
+      "auto_pass_pct": 7.83,
+      "loc_cleared_pct": 8.08,
+      "auto_block_pct": 0.0,
+      "defer_pct": 92.17,
+      "k_all_esc": 17,
+      "k_t1_esc": 5,
+      "k_t2_esc": 12,
+      "esc_all_pct": 3.12,
+      "esc_t1_pct": 1.95,
+      "esc_t2_pct": 4.18,
+      "commit_esc_t1_pct": 2.02,
+      "commit_esc_t2_pct": 4.27,
+      "q1_esc_pct": 0.0,
+      "fpr_block_pct": 0.0,
+      "block_prec_pct": null,
+      "lam_pass": 0.008921974883546239
+    },
+    "PT_RCPS_FuncCP": {
+      "auto_pass_pct": 11.87,
+      "loc_cleared_pct": 8.63,
+      "auto_block_pct": 0.0,
+      "defer_pct": 88.13,
+      "k_all_esc": 19,
+      "k_t1_esc": 5,
+      "k_t2_esc": 14,
+      "esc_all_pct": 3.49,
+      "esc_t1_pct": 1.95,
+      "esc_t2_pct": 4.88,
+      "commit_esc_t1_pct": 2.02,
+      "commit_esc_t2_pct": 4.98,
+      "q1_esc_pct": 14.29,
+      "fpr_block_pct": 0.0,
+      "block_prec_pct": null,
+      "lam_pass": 0.00917872236220944
+    },
+    "PT_RCPS_FuncCP_Guard184": {
+      "auto_pass_pct": 8.6,
+      "loc_cleared_pct": 8.48,
+      "auto_block_pct": 0.0,
+      "defer_pct": 91.4,
+      "k_all_esc": 18,
+      "k_t1_esc": 5,
+      "k_t2_esc": 13,
+      "esc_all_pct": 3.31,
+      "esc_t1_pct": 1.95,
+      "esc_t2_pct": 4.53,
+      "commit_esc_t1_pct": 2.02,
+      "commit_esc_t2_pct": 4.63,
+      "q1_esc_pct": 0.0,
+      "fpr_block_pct": 0.0,
+      "block_prec_pct": null,
+      "lam_pass": 0.009256404732075387
+    },
+    "Sahin_Mert_a5": {
+      "auto_pass_pct": 13.69,
+      "loc_cleared_pct": 9.66,
+      "auto_block_pct": 0.17,
+      "defer_pct": 86.14,
+      "k_all_esc": 23,
+      "k_t1_esc": 7,
+      "k_t2_esc": 16,
+      "esc_all_pct": 4.23,
+      "esc_t1_pct": 2.72,
+      "esc_t2_pct": 5.57,
+      "commit_esc_t1_pct": 2.82,
+      "commit_esc_t2_pct": 5.69,
+      "q1_esc_pct": 14.29,
+      "fpr_block_pct": 0.161,
+      "block_prec_pct": 4.88,
+      "lam_pass": 0.011589171421309555
+    },
+    "VD_S_FPR05": {
+      "auto_pass_pct": 99.83,
+      "loc_cleared_pct": 99.88,
+      "auto_block_pct": 0.17,
+      "defer_pct": 0.0,
+      "k_all_esc": 542,
+      "k_t1_esc": 257,
+      "k_t2_esc": 285,
+      "esc_all_pct": 99.63,
+      "esc_t1_pct": 100.0,
+      "esc_t2_pct": 99.3,
+      "commit_esc_t1_pct": 100.0,
+      "commit_esc_t2_pct": 99.29,
+      "q1_esc_pct": 100.0,
+      "fpr_block_pct": 0.161,
+      "block_prec_pct": 4.88
+    },
+    "block_cluster_audit": {
+      "n_benign_commits": 614,
+      "mean_benign_funcs_per_commit": 37.28,
+      "commit_fpr_zero_ucb_pct": 0.711,
+      "commit_fpr_certifiable_at_alpha": false,
+      "empirical_benign_icc_rho": 1.0,
+      "lam_fpr_commit": null,
+      "lam_block_commit": null,
+      "ltt_certified_commit": false,
+      "ltt_certified_func": false
+    }
+  },
+  "icc": {
+    "0.005": 1.0,
+    "0.02": 1.0
+  },
+  "cutoff_check": {
+    "pv_guard0_tier1": {
+      "below": 0.048444323641705214,
+      "at": 0.05433574243668195,
+      "ok": true
+    },
+    "pv_guard0_tier2": {
+      "below": 0.045648359974315295,
+      "at": 0.05045209564353187,
+      "ok": true
+    },
+    "pv_guard184_tier1": {
+      "below": 0.048444323641705214,
+      "at": 0.05433574243668195,
+      "ok": true
+    },
+    "pv_guard184_tier2": {
+      "below": 0.045648359974315295,
+      "at": 0.05045209564353187,
+      "ok": true
+    }
+  }
+}

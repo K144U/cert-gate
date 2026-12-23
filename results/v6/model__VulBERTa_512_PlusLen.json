@@ -1,0 +1,382 @@
+{
+  "test_auroc": 0.8354418033664918,
+  "test_auprc": 0.11042118493195106,
+  "length_matched_auroc": 0.6241,
+  "within_project": {
+    "n_projects": 19,
+    "n_pos_covered": 369,
+    "within_project_auroc": 0.8089,
+    "within_project_lm_auroc": 0.5564
+  },
+  "spearman_len": 0.8163082127062757,
+  "pv_gates": {
+    "PT_RCPS_CommitHB": {
+      "auto_pass_pct": 17.07,
+      "loc_cleared_pct": 2.55,
+      "auto_block_pct": 0.0,
+      "defer_pct": 82.93,
+      "k_all_esc": 2,
+      "k_t1_esc": 1,
+      "k_t2_esc": 1,
+      "esc_all_pct": 0.37,
+      "esc_t1_pct": 0.39,
+      "esc_t2_pct": 0.35,
+      "commit_esc_t1_pct": 0.4,
+      "commit_esc_t2_pct": 0.36,
+      "q1_esc_pct": 28.57,
+      "fpr_block_pct": 0.0,
+      "block_prec_pct": null,
+      "lam_pass": 0.0009849390996666569,
+      "n_t1_commits_cal": 258,
+      "n_t2_commits_cal": 308
+    },
+    "PT_RCPS_CommitHB_Guard184": {
+      "auto_pass_pct": 8.66,
+      "loc_cleared_pct": 2.2,
+      "auto_block_pct": 0.0,
+      "defer_pct": 91.34,
+      "k_all_esc": 3,
+      "k_t1_esc": 0,
+      "k_t2_esc": 3,
+      "esc_all_pct": 0.55,
+      "esc_t1_pct": 0.0,
+      "esc_t2_pct": 1.05,
+      "commit_esc_t1_pct": 0.0,
+      "commit_esc_t2_pct": 0.89,
+      "q1_esc_pct": 0.0,
+      "fpr_block_pct": 0.0,
+      "block_prec_pct": null,
+      "lam_pass": 0.001586044346168383
+    },
+    "PT_RCPS_FuncCP": {
+      "auto_pass_pct": 20.78,
+      "loc_cleared_pct": 3.34,
+      "auto_block_pct": 0.0,
+      "defer_pct": 79.22,
+      "k_all_esc": 4,
+      "k_t1_esc": 1,
+      "k_t2_esc": 3,
+      "esc_all_pct": 0.74,
+      "esc_t1_pct": 0.39,
+      "esc_t2_pct": 1.05,
+      "commit_esc_t1_pct": 0.4,
+      "commit_esc_t2_pct": 0.89,
+      "q1_esc_pct": 28.57,
+      "fpr_block_pct": 0.0,
+      "block_prec_pct": null,
+      "lam_pass": 0.0013491386608837225
+    },
+    "PT_RCPS_FuncCP_Guard184": {
+      "auto_pass_pct": 9.78,
+      "loc_cleared_pct": 2.55,
+      "auto_block_pct": 0.0,
+      "defer_pct": 90.22,
+      "k_all_esc": 4,
+      "k_t1_esc": 1,
+      "k_t2_esc": 3,
+      "esc_all_pct": 0.74,
+      "esc_t1_pct": 0.39,
+      "esc_t2_pct": 1.05,
+      "commit_esc_t1_pct": 0.4,
+      "commit_esc_t2_pct": 0.89,
+      "q1_esc_pct": 0.0,
+      "fpr_block_pct": 0.0,
+      "block_prec_pct": null,
+      "lam_pass": 0.0017718513926502652
+    },
+    "Sahin_Mert_a5": {
+      "auto_pass_pct": 32.64,
+      "loc_cleared_pct": 6.48,
+      "auto_block_pct": 0.79,
+      "defer_pct": 66.57,
+      "k_all_esc": 12,
+      "k_t1_esc": 4,
+      "k_t2_esc": 8,
+      "esc_all_pct": 2.21,
+      "esc_t1_pct": 1.56,
+      "esc_t2_pct": 2.79,
+      "commit_esc_t1_pct": 1.61,
+      "commit_esc_t2_pct": 2.67,
+      "q1_esc_pct": 57.14,
+      "fpr_block_pct": 0.654,
+      "block_prec_pct": 19.39,
+      "lam_pass": 0.0031172522356998807
+    },
+    "VD_S_FPR05": {
+      "auto_pass_pct": 99.21,
+      "loc_cleared_pct": 89.93,
+      "auto_block_pct": 0.79,
+      "defer_pct": 0.0,
+      "k_all_esc": 506,
+      "k_t1_esc": 241,
+      "k_t2_esc": 265,
+      "esc_all_pct": 93.01,
+      "esc_t1_pct": 93.77,
+      "esc_t2_pct": 92.33,
+      "commit_esc_t1_pct": 93.55,
+      "commit_esc_t2_pct": 92.35,
+      "q1_esc_pct": 100.0,
+      "fpr_block_pct": 0.654,
+      "block_prec_pct": 19.39
+    },
+    "block_cluster_audit": {
+      "n_benign_commits": 614,
+      "mean_benign_funcs_per_commit": 37.28,
+      "commit_fpr_zero_ucb_pct": 0.711,
+      "commit_fpr_certifiable_at_alpha": false,
+      "empirical_benign_icc_rho": 0.1495,
+      "lam_fpr_commit": null,
+      "lam_block_commit": null,
+      "ltt_certified_commit": false,
+      "ltt_certified_func": false
+    }
+  },
+  "icc": {
+    "0.005": 0.14952337088909023,
+    "0.02": 0.14344330525784807
+  },
+  "cutoff_check": {
+    "pv_guard0_tier1": {
+      "below": 0.048444323641705214,
+      "at": 0.05433574243668195,
+      "ok": true
+    },
+    "pv_guard0_tier2": {
+      "below": 0.045648359974315295,
+      "at": 0.05045209564353187,
+      "ok": true
+    },
+    "pv_guard184_tier1": {
+      "below": 0.048444323663474245,
+      "at": 0.05433574245845095,
+      "ok": true
+    },
+    "pv_guard184_tier2": {
+      "below": 0.045648359974315295,
+      "at": 0.05045209564353187,
+      "ok": true
+    },
+    "mv_guard0_tier1": {
+      "below": 0.04989162230032511,
+      "at": 0.05157460914750473,
+      "ok": true
+    },
+    "mv_guard0_tier2": {
+      "below": 0.04959825347199935,
+      "at": 0.0505133950391361,
+      "ok": true
+    },
+    "mv_guard184_tier1": {
+      "below": 0.04989162272344129,
+      "at": 0.051574608760890095,
+      "ok": true
+    },
+    "mv_guard184_tier2": {
+      "below": 0.0495982535457018,
+      "at": 0.050513395046977744,
+      "ok": true
+    }
+  },
+  "paired": {
+    "paired_auroc": 0.4827,
+    "wins": 123,
+    "losses": 310,
+    "n_pairs": 435,
+    "paired_win_pct": 28.28,
+    "p_two_sided_vs_50pct": 0.0
+  },
+  "megavul_le120": {
+    "test_auroc": 0.7181446479906085,
+    "test_auprc": 0.09693491350326658,
+    "length_matched_auroc": 0.6043,
+    "gates_target_recal": {
+      "PT_RCPS_CommitHB": {
+        "auto_pass_pct": 17.95,
+        "loc_cleared_pct": 5.07,
+        "auto_block_pct": 0.0,
+        "defer_pct": 82.05,
+        "k_all_esc": 216,
+        "k_t1_esc": 60,
+        "k_t2_esc": 156,
+        "esc_all_pct": 4.69,
+        "esc_t1_pct": 3.76,
+        "esc_t2_pct": 5.18,
+        "commit_esc_t1_pct": 2.46,
+        "commit_esc_t2_pct": 4.02,
+        "q1_esc_pct": 41.22,
+        "fpr_block_pct": 0.0,
+        "block_prec_pct": null,
+        "lam_pass": 0.0008521002644861864,
+        "n_t1_commits_cal": 742,
+        "n_t2_commits_cal": 1288
+      },
+      "PT_RCPS_CommitHB_Guard184": {
+        "auto_pass_pct": 13.7,
+        "loc_cleared_pct": 5.61,
+        "auto_block_pct": 0.0,
+        "defer_pct": 86.3,
+        "k_all_esc": 166,
+        "k_t1_esc": 48,
+        "k_t2_esc": 118,
+        "esc_all_pct": 3.6,
+        "esc_t1_pct": 3.01,
+        "esc_t2_pct": 3.92,
+        "commit_esc_t1_pct": 2.02,
+        "commit_esc_t2_pct": 3.36,
+        "q1_esc_pct": 0.0,
+        "fpr_block_pct": 0.0,
+        "block_prec_pct": null,
+        "lam_pass": 0.0013898771804297277
+      },
+      "PT_RCPS_FuncCP": {
+        "auto_pass_pct": 16.31,
+        "loc_cleared_pct": 4.5,
+        "auto_block_pct": 0.0,
+        "defer_pct": 83.69,
+        "k_all_esc": 191,
+        "k_t1_esc": 55,
+        "k_t2_esc": 136,
+        "esc_all_pct": 4.15,
+        "esc_t1_pct": 3.45,
+        "esc_t2_pct": 4.52,
+        "commit_esc_t1_pct": 2.16,
+        "commit_esc_t2_pct": 3.63,
+        "q1_esc_pct": 39.43,
+        "fpr_block_pct": 0.0,
+        "block_prec_pct": null,
+        "lam_pass": 0.0007621384348680023
+      },
+      "PT_RCPS_FuncCP_Guard184": {
+        "auto_pass_pct": 13.24,
+        "loc_cleared_pct": 5.39,
+        "auto_block_pct": 0.0,
+        "defer_pct": 86.76,
+        "k_all_esc": 159,
+        "k_t1_esc": 44,
+        "k_t2_esc": 115,
+        "esc_all_pct": 3.45,
+        "esc_t1_pct": 2.76,
+        "esc_t2_pct": 3.82,
+        "commit_esc_t1_pct": 1.78,
+        "commit_esc_t2_pct": 3.22,
+        "q1_esc_pct": 0.0,
+        "fpr_block_pct": 0.0,
+        "block_prec_pct": null,
+        "lam_pass": 0.0013391039802824443
+      },
+      "Sahin_Mert_a5": {
+        "auto_pass_pct": 20.61,
+        "loc_cleared_pct": 6.02,
+        "auto_block_pct": 0.56,
+        "defer_pct": 78.83,
+        "k_all_esc": 252,
+        "k_t1_esc": 72,
+        "k_t2_esc": 180,
+        "esc_all_pct": 5.47,
+        "esc_t1_pct": 4.52,
+        "esc_t2_pct": 5.98,
+        "commit_esc_t1_pct": 2.93,
+        "commit_esc_t2_pct": 4.62,
+        "q1_esc_pct": 46.95,
+        "fpr_block_pct": 0.483,
+        "block_prec_pct": 17.48,
+        "lam_pass": 0.0010164443836772963
+      },
+      "VD_S_FPR05": {
+        "auto_pass_pct": 99.44,
+        "loc_cleared_pct": 98.27,
+        "auto_block_pct": 0.56,
+        "defer_pct": 0.0,
+        "k_all_esc": 4494,
+        "k_t1_esc": 1554,
+        "k_t2_esc": 2940,
+        "esc_all_pct": 97.59,
+        "esc_t1_pct": 97.49,
+        "esc_t2_pct": 97.64,
+        "commit_esc_t1_pct": 96.54,
+        "commit_esc_t2_pct": 97.12,
+        "q1_esc_pct": 100.0,
+        "fpr_block_pct": 0.483,
+        "block_prec_pct": 17.48
+      },
+      "block_cluster_audit": {
+        "n_benign_commits": 2174,
+        "mean_benign_funcs_per_commit": 43.21,
+        "commit_fpr_zero_ucb_pct": 0.201,
+        "commit_fpr_certifiable_at_alpha": true,
+        "empirical_benign_icc_rho": 0.0454,
+        "lam_fpr_commit": 0.2450012309726158,
+        "lam_block_commit": null,
+        "ltt_certified_commit": false,
+        "ltt_certified_func": false
+      }
+    },
+    "gates_true_zeroshot_from_pv": {
+      "PV_cal_CommitHB_on_MV": {
+        "auto_pass_pct": 20.13,
+        "loc_cleared_pct": 5.85,
+        "esc_all_pct": 5.39,
+        "esc_t1_pct": 4.45,
+        "esc_t2_pct": 5.88,
+        "commit_esc_t1_pct": 2.91,
+        "commit_esc_t2_pct": 4.57
+      },
+      "PV_cal_FuncCP_on_MV": {
+        "auto_pass_pct": 25.18,
+        "loc_cleared_pct": 7.79,
+        "esc_all_pct": 7.04,
+        "esc_t1_pct": 5.96,
+        "esc_t2_pct": 7.61,
+        "commit_esc_t1_pct": 3.93,
+        "commit_esc_t2_pct": 5.97
+      },
+      "PV_cal_SahinMert_on_MV": {
+        "auto_pass_pct": 40.42,
+        "loc_cleared_pct": 15.27,
+        "esc_all_pct": 14.33,
+        "esc_t1_pct": 13.55,
+        "esc_t2_pct": 14.75,
+        "commit_esc_t1_pct": 8.85,
+        "commit_esc_t2_pct": 11.99
+      }
+    },
+    "equal_autopass": [
+      {
+        "target_autopass_pct": 10,
+        "loc_cleared_model_pct": 2.48,
+        "loc_cleared_len_pct": 1.67,
+        "k_all_model": 108,
+        "k_all_len": 140,
+        "n_all": 4605,
+        "esc_all_pct": 2.35,
+        "esc_all_len_pct": 3.04,
+        "obs_delta_esc_all_pp": 0.69,
+        "mcnemar_all_p": 0.011673,
+        "k_t1_model": 29,
+        "k_t1_len": 41,
+        "n_t1": 1594,
+        "esc_t1_pct": 1.82,
+        "obs_delta_esc_t1_pp": 0.75,
+        "mcnemar_t1_p": 0.103805
+      },
+      {
+        "target_autopass_pct": 20,
+        "loc_cleared_model_pct": 5.8,
+        "loc_cleared_len_pct": 4.24,
+        "k_all_model": 246,
+        "k_all_len": 329,
+        "n_all": 4605,
+        "esc_all_pct": 5.34,
+        "esc_all_len_pct": 7.14,
+        "obs_delta_esc_all_pp": 1.8,
+        "mcnemar_all_p": 1e-06,
+        "k_t1_model": 70,
+        "k_t1_len": 112,
+        "n_t1": 1594,
+        "esc_t1_pct": 4.39,
+        "obs_delta_esc_t1_pp": 2.63,
+        "mcnemar_t1_p": 1.7e-05
+      }
+    ]
+  }
+}

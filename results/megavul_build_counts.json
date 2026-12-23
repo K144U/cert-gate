@@ -1,0 +1,33 @@
+{
+  "raw": 353873,
+  "cpp_benign": 335898,
+  "cpp_vulnerable": 17975,
+  "dup_primevul": 133433,
+  "dup_within": 6383,
+  "over120_vulnerable": 2572,
+  "over120_benign": 0,
+  "valid": {
+    "rows": 98492,
+    "commits": 2495,
+    "vulnerable": 4549,
+    "tier1": 1686,
+    "tier2": 2863,
+    "benign_commits": 2174,
+    "vulnerable_commits": 2030,
+    "tier1_commits": 742,
+    "tier2_commits": 1288,
+    "vulnerable_per_commit": 2.240886699507389
+  },
+  "test": {
+    "rows": 112993,
+    "commits": 2496,
+    "vulnerable": 4605,
+    "tier1": 1594,
+    "tier2": 3011,
+    "benign_commits": 2178,
+    "vulnerable_commits": 2026,
+    "tier1_commits": 760,
+    "tier2_commits": 1266,
+    "vulnerable_per_commit": 2.2729516288252714
+  }
+}

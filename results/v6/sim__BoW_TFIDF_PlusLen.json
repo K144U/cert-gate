@@ -1,0 +1,22 @@
+{
+  "0.005": {
+    "rho": 0.3100958223077613,
+    "trials": 20000,
+    "n_commits": 614,
+    "mean_size": 37.28338762214984,
+    "func_cp_failure_pct": 46.055,
+    "commit_hb_failure_pct": 0.0,
+    "commit_hb_can_fail": false,
+    "commit_hb_floor_pct": 0.7111444351590168
+  },
+  "0.02": {
+    "rho": 0.20905300720560074,
+    "trials": 20000,
+    "n_commits": 614,
+    "mean_size": 37.28338762214984,
+    "func_cp_failure_pct": 39.335,
+    "commit_hb_failure_pct": 0.0,
+    "commit_hb_can_fail": true,
+    "commit_hb_floor_pct": 0.7111444351590168
+  }
+}
