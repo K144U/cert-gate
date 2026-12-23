@@ -13,6 +13,8 @@ CERT-Gate takes any fixed risk score for C/C++ functions and sets two cutoffs on
 | `src/embed.py`, `src/fit_scorers.py` | Frozen embeddings and scorers |
 | `src/run_v6.py` | All experiments, one section and one scorer at a time |
 | `src/make_paper_assets.py`, `src/generate_paper_figures.py` | Every number, table and figure in the paper |
+| `src/sqj_data.py`, `src/make_sqj_figures.py` | Extra measurements and the 15 figures of the journal version |
+| `src/check_sqj.py`, `src/flatten_sqj.py`, `src/build_sqj.sh`, `src/latex_sqj.sh` | Claim checks and build of the journal version (these need the paper source, which is not stored here) |
 | `src/check_paper.py`, `src/compare_gate_fix.py`, `src/check_embedding_paths.py` | Checks |
 | `src/build_v4_colab.py`, `src/build_v5_colab.py`, `src/v4_final_suite.py` | The earlier run (Colab), kept for the rows marked with a dagger |
 | `results/v6/` | Results behind the paper |
@@ -48,6 +50,7 @@ python src/run_v6.py splits mv:CodeBERT_512_PlusLen
 
 # tables, figures and checks from the result files (needs data/cache)
 python src/generate_paper_figures.py
+python src/make_sqj_figures.py
 python src/check_paper.py
 ```
 

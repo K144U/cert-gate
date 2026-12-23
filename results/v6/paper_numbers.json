@@ -66,6 +66,7 @@
  "emb.plain": "0.99997",
  "holm.auc.bowlen": "0.005",
  "holm.auc.uxmlp": "0.024",
+ "holm.k20.bowlen": "0.075",
  "holm.n": "25",
  "holm.next": "0.069",
  "icc05.bowlen": "0.310",

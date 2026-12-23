@@ -18,6 +18,12 @@
 !/src/make_paper_assets.py
 !/src/generate_paper_figures.py
 !/src/check_paper.py
+!/src/sqj_data.py
+!/src/make_sqj_figures.py
+!/src/check_sqj.py
+!/src/flatten_sqj.py
+!/src/build_sqj.sh
+!/src/latex_sqj.sh
 !/src/v5_audit_suite.py
 !/src/eval_gates.py
 !/src/stats_bounds.py

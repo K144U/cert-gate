@@ -98,8 +98,8 @@ for n in (BP, B, C, V, X):
 # paired BoW+Len differences
 pairs = [("pv", n) for n in (L, C, V, X)] + [("mv", n) for n in (L, C, V, X)]
 BD = {k: J("bowdiff", f"{k[0]}_{k[1]}") for k in pairs if (V6 / f"bowdiff__{k[0]}_{k[1]}.json").exists()}
-bd = lambda k: ("BoW+Len $-$ " + NAME[k[1]], *(f"{sg(BD[k][m]['observed'])} [{BD[k][m]['ci95'][0]:+.3f}, {BD[k][m]['ci95'][1]:+.3f}]" for m in ("auroc", "auprc", "lm_auroc")))
-table("bowdiff", "lccc", "Difference & AUROC & AUPRC & LM-AUROC \\\\", [hd("PrimeVul test", 4) + [bd(k) for k in BD if k[0] == "pv"], hd("MegaVul test", 4) + [bd(k) for k in BD if k[0] == "mv"]], size=r"\scriptsize")
+bd = lambda k: (NAME[k[1]], *(f"{sg(BD[k][m]['observed'])} [{BD[k][m]['ci95'][0]:+.3f}, {BD[k][m]['ci95'][1]:+.3f}]" for m in ("auroc", "auprc", "lm_auroc")))
+table("bowdiff", "lccc", "BoW+Len minus & AUROC & AUPRC & LM-AUROC \\\\", [hd("PrimeVul test", 4) + [bd(k) for k in BD if k[0] == "pv"], hd("MegaVul test", 4) + [bd(k) for k in BD if k[0] == "mv"]], size=r"\scriptsize")
 num["bd.allpositive"] = "yes" if all(BD[k][m]["ci95"][0] > 0 for k in BD for m in ("auroc", "auprc", "lm_auroc")) else "no"
 
 # ---------------------------------------------------------------- Table 5: PrimeVul gates
@@ -175,13 +175,13 @@ for i, (k, p) in enumerate(sorted(raw.items(), key=lambda z: z[1])): prev = max(
 (V6 / "holm.json").write_text(json.dumps({f"{n}|{t}": dict(raw=raw[n, t], holm=adj[n, t]) for n, t in raw}, indent=2))
 surv = [k for k in adj if adj[k] < .05]; assert sorted(surv) == sorted([(B, "delta_auroc"), (UM, "delta_auroc")]), surv
 put("holm.auc.bowlen", adj[B, "delta_auroc"], "{:.3f}"); put("holm.auc.uxmlp", adj[UM, "delta_auroc"], "{:.3f}"); put("holm.n", len(raw), "{:d}")
-nxt = min((k for k in adj if k not in surv), key=lambda k: adj[k]); put("holm.next", adj[nxt], "{:.3f}")
+nxt = min((k for k in adj if k not in surv), key=lambda k: adj[k]); put("holm.next", adj[nxt], "{:.3f}"); put("holm.k20.bowlen", adj[B, "escape_reduction_at20"], "{:.3f}")
 def eq(n, t):
     r = {x["target_autopass_pct"]: x for x in R[n]["megavul_le120"]["equal_autopass"]}[t]; return r["k_all_model"], r["k_all_len"], r["n_all"]
 kl = [eq(B, t)[1] for t in (10, 20)]
 cell = lambda n, t: "not rerun" if n == UM and "CommitHB" in t else f"{pv(raw[n, t])} / " + (b(pv(adj[n, t])) if adj[n, t] < .05 else f"{adj[n, t]:.2f}")
 table("holm", "lccccccc", "& \\multicolumn{2}{c}{Vuln. passed at} & \\multicolumn{5}{c}{Raw $p$ / Holm $p$ against length only} \\\\\n\\cmidrule(lr){2-3}\\cmidrule(lr){4-8}\nScorer & 10\\% & 20\\% & " + " & ".join(x for _, x in tests) + " \\\\",
-      [[("Length only", str(kl[0]), str(kl[1]), *[""] * 5)] + [(dag(n), str(eq(n, 10)[0]), str(eq(n, 20)[0]), *(cell(n, t) for t, _ in tests)) for n in FAM]], size=r"\scriptsize", sep="3pt")
+      [[("Length only", str(kl[0]), str(kl[1]), *[""] * 5)] + [(dag(n), str(eq(n, 10)[0]), str(eq(n, 20)[0]), *(cell(n, t) for t, _ in tests)) for n in FAM]], size=r"\scriptsize", sep="2.2pt")
 num["k10.len"], num["k20.len"] = map(str, kl)
 for n in FAM: put(f"k20.{KEY[n]}", eq(n, 20)[0], "{:d}")
 
