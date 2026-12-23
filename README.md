@@ -58,3 +58,7 @@ python src/check_paper.py
 - The UniXcoder and 3-backbone models come from the earlier run. That run placed the limit of the commit-level bound slightly too low, so their commit-level gate results are lower bounds.
 - The earlier run encoded MegaVul for VulBERTa with a different tokenizer than PrimeVul. Its MegaVul results for VulBERTa and for the models that contain it are wrong and are not used in the paper. They remain in `results/v5_all_results.json` as a record.
 - Two of the checks in `check_paper.py` fail. They compare refitted models with values printed in an earlier draft. The scores of that draft were not saved, so the refits differ slightly.
+
+## License
+
+MIT, see `LICENSE`. It covers the code and result files here. PrimeVul, MegaVul and the encoder models have their own licenses.
